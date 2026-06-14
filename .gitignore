@@ -49,3 +49,6 @@ coverage/
 # Misc
 *.pem
 .cache/
+
+# TanStack Router generated
+apps/frontend/src/routeTree.gen.ts
