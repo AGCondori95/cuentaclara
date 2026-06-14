@@ -5,6 +5,7 @@ import jwtConfig from './config/jwt.config';
 import { envValidationSchema } from './config/env.validation';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
       }),
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 20 }]),
+    AuthModule,
   ],
 })
 export class AppModule {}
