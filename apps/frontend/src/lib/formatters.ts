@@ -6,7 +6,10 @@ const ARS = new Intl.NumberFormat('es-AR', {
 });
 
 export function formatARS(value: number): string {
-  return ARS.format(value);
+  if (value === 0) return '$ 0';
+  const abs = Math.abs(value);
+  const formatted = abs.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${value < 0 ? '-' : ''}$ ${formatted}`;
 }
 
 export function formatPercent(value: number, decimals = 1): string {
