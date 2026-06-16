@@ -1,6 +1,8 @@
 export interface IncomeItem {
   label: string;
   amount: number;
+  clientId?: string | null;
+  projectId?: string | null;
 }
 
 export interface FixedExpenses {

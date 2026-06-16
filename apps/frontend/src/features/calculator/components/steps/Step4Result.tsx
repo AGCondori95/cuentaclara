@@ -43,12 +43,14 @@ export function Step4Result({ state, prevStep }: Props) {
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<Calculation | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const result = computeLocal(state);
   const cfg = STATUS_CONFIG[result.status as keyof typeof STATUS_CONFIG];
 
   async function handleSave() {
     setSaving(true);
+    setError(null);
     try {
       const payload = {
         incomes: state.incomes.map(({ label, amount }) => ({ label, amount })),
@@ -57,6 +59,8 @@ export function Step4Result({ state, prevStep }: Props) {
       };
       const calculation = await calculatorApi.create(payload);
       setSaved(calculation);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Error al guardar');
     } finally {
       setSaving(false);
     }
@@ -127,6 +131,10 @@ export function Step4Result({ state, prevStep }: Props) {
             </p>
           </div>
         </div>
+      )}
+
+      {error && (
+        <p className="rounded-md bg-negative-bg px-3 py-2 text-sm text-negative-fg">{error}</p>
       )}
 
       <div className="flex justify-between border-t border-(--border) pt-4">

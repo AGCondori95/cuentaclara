@@ -8,7 +8,8 @@ export interface CreateCalculationPayload {
 }
 
 export const calculatorApi = {
-  create: (payload: CreateCalculationPayload) => api.post<Calculation>('/calculator', payload),
+  create: (payload: CreateCalculationPayload) =>
+    api.post<Calculation>('/calculator', payload, true),
   list: () => api.get<Calculation[]>('/calculator'),
   getOne: (id: string) => api.get<Calculation>(`/calculator/${id}`),
 };
