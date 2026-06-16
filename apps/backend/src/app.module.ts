@@ -7,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './modules/auth/auth.module';
 import { CalculatorModule } from './modules/calculator/calculator.module';
+import { ClientsModule } from './modules/clients/clients.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { CalculatorModule } from './modules/calculator/calculator.module';
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 20 }]),
     AuthModule,
     CalculatorModule,
+    ClientsModule,
   ],
 })
 export class AppModule {}
