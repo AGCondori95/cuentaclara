@@ -5,5 +5,10 @@ export const Route = createFileRoute('/_authenticated/dashboard')({
 });
 
 function DashboardPage() {
-  return <div>Dashboard</div>;
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-(--text-primary)">Inicio</h1>
+      <p className="mt-2 text-sm text-(--text-secondary)">Dashboard en construcción.</p>
+    </div>
+  );
 }
