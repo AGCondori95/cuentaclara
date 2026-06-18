@@ -7,6 +7,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { User } from '../users/user.entity';
 import { Client } from '../clients/client.entity';
 
 export enum ProjectStatus {
@@ -20,6 +21,13 @@ export enum ProjectStatus {
 export class Project {
   @PrimaryGeneratedColumn('uuid')
   id: string;
+
+  @ManyToOne(() => User, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'user_id' })
+  user: User;
+
+  @Column({ name: 'user_id' })
+  userId: string;
 
   @ManyToOne(() => Client, (client) => client.projects, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })

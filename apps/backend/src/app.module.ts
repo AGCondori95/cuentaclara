@@ -8,6 +8,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './modules/auth/auth.module';
 import { CalculatorModule } from './modules/calculator/calculator.module';
 import { ClientsModule } from './modules/clients/clients.module';
+import { ProjectsModule } from './modules/projects/projects.module';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { ClientsModule } from './modules/clients/clients.module';
     AuthModule,
     CalculatorModule,
     ClientsModule,
+    ProjectsModule,
   ],
 })
 export class AppModule {}
