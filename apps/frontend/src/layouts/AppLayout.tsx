@@ -1,4 +1,4 @@
-import { Calculator, Home, List, LogOut, User } from 'lucide-react';
+import { Calculator, Home, List, LogOut, User, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { logout } from '@/features/auth/auth.store.ts';
@@ -6,8 +6,9 @@ import { cn } from '@/lib/utils.ts';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Inicio', icon: Home },
-  { to: '/movements', label: 'Movimientos', icon: List },
   { to: '/calculator', label: 'Calcular', icon: Calculator },
+  { to: '/clients', label: 'Clientes', icon: Users },
+  { to: '/movements', label: 'Movimientos', icon: List },
   { to: '/profile', label: 'Perfil', icon: User },
 ];
 
