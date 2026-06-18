@@ -26,6 +26,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     throw new Error(error.message ?? 'Request failed');
   }
 
+  if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
 
@@ -33,4 +34,7 @@ export const api = {
   get: <T>(path: string) => request<T>(path, { method: 'GET', auth: true }),
   post: <T>(path: string, body: unknown, auth = false) =>
     request<T>(path, { method: 'POST', body: JSON.stringify(body), auth }),
+  patch: <T>(path: string, body: unknown) =>
+    request<T>(path, { method: 'PATCH', body: JSON.stringify(body), auth: true }),
+  delete: <T>(path: string) => request<T>(path, { method: 'DELETE', auth: true }),
 };

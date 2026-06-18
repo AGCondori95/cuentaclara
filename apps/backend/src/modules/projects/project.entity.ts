@@ -23,14 +23,17 @@ export class Project {
   id: string;
 
   @ManyToOne(() => User, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'user_id' })
+  @JoinColumn({ name: 'user_id', foreignKeyConstraintName: 'FK_projects_user' })
   user: User;
 
   @Column({ name: 'user_id' })
   userId: string;
 
   @ManyToOne(() => Client, (client) => client.projects, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'user_id' })
+  @JoinColumn({
+    name: 'client_id',
+    foreignKeyConstraintName: 'FK_projects_client',
+  })
   client: Client;
 
   @Column({ name: 'client_id' })

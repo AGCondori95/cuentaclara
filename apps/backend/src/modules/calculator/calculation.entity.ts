@@ -20,7 +20,10 @@ export class Calculation {
   id: string;
 
   @ManyToOne(() => User, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'user_id' })
+  @JoinColumn({
+    name: 'user_id',
+    foreignKeyConstraintName: 'FK_calculations_user',
+  })
   user: User;
 
   @Column({ name: 'user_id' })
